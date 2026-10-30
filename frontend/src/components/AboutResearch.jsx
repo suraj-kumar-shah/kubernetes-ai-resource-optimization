@@ -302,37 +302,52 @@ export default function AboutResearch({
           Optimizing Containerized AI Workloads in Kubernetes: Resource Allocation Boundaries, Linux CFS Throttling, and Horizontal Pod Autoscaling Dynamics
         </h1>
         <div className="academic-subtitle">
-          An empirical full-factorial benchmark evaluating microservice latency percentiles (p<sub>50</sub>, p<sub>95</sub>, p<sub>99</sub>), hardware efficiency (&eta;), and autoscaling reaction lag (T<sub>scale</sub>) under burst traffic.
+          An empirical benchmark evaluating latency percentiles, compute efficiency, and autoscaling dynamics under burst traffic.
         </div>
 
-        {/* iOS Grouped Metadata Inset Card */}
+        {/* Grouped Metadata Inset Card */}
         <div className="academic-meta-strip">
           <div className="academic-meta-cell">
-            <span className="meta-cell-label">Subject Classification</span>
-            <span className="meta-cell-val">Computer Systems Organization &rarr; Cloud Computing</span>
+            <div className="meta-cell-icon">
+              <Layers size={14} />
+            </div>
+            <div className="meta-cell-content">
+              <span className="meta-cell-label">Field</span>
+              <span className="meta-cell-val">Cloud Computing &bull; AI Systems</span>
+            </div>
           </div>
           <div className="academic-meta-cell">
-            <span className="meta-cell-label">Methodology</span>
-            <span className="meta-cell-val">3 &times; 3 &times; 2 Full-Factorial (54 Randomized Trials)</span>
+            <div className="meta-cell-icon">
+              <Activity size={14} />
+            </div>
+            <div className="meta-cell-content">
+              <span className="meta-cell-label">Methodology</span>
+              <span className="meta-cell-val">54 Empirical Trials (3&times;3&times;2)</span>
+            </div>
           </div>
           <div className="academic-meta-cell">
-            <span className="meta-cell-label">Target Cluster</span>
-            <span className="meta-cell-val">Kubernetes v1.28+ (cgroup v2 &bull; CFS Bandwidth)</span>
+            <div className="meta-cell-icon">
+              <Server size={14} />
+            </div>
+            <div className="meta-cell-content">
+              <span className="meta-cell-label">Environment</span>
+              <span className="meta-cell-val">Kubernetes v1.28+ (cgroup v2)</span>
+            </div>
           </div>
         </div>
 
-        {/* iOS Segmented Table of Contents Chips */}
+        {/* Segmented Table of Contents Chips */}
         <nav className="academic-toc-bar" aria-label="Research Paper Sections">
           <button className="academic-toc-chip" onClick={() => scrollToSection('sec-abstract')}>Abstract</button>
-          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-motivation')}>1.0 Motivation</button>
-          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-glossary')}>2.0 Acronym Glossary</button>
-          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-architecture')}>3.0 Architecture (Fig 1)</button>
-          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-methodology')}>4.0 Factorial Design (Fig 2)</button>
-          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-formulations')}>5.0 Formulations</button>
-          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-timeline')}>6.0 Scaling Lag (Fig 3)</button>
-          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-findings')}>7.0 Empirical Findings</button>
-          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-validity')}>8.0 Threats to Validity</button>
-          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-references')}>9.0 References</button>
+          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-motivation')}>Motivation</button>
+          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-glossary')}>Glossary</button>
+          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-architecture')}>Architecture</button>
+          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-methodology')}>Study Design</button>
+          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-formulations')}>Formulations</button>
+          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-timeline')}>Autoscaling Lag</button>
+          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-findings')}>Findings</button>
+          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-validity')}>Validity</button>
+          <button className="academic-toc-chip" onClick={() => scrollToSection('sec-references')}>References</button>
         </nav>
 
         {/* Formal Structured Abstract */}
