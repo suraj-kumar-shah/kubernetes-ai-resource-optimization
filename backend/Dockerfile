@@ -1,5 +1,5 @@
 # Production-grade Dockerfile for AI Workload Backend
-FROM python:3.11-slim as builder
+FROM python:3.11-slim AS builder
 
 WORKDIR /build
 
@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --user -r requirements.txt
+RUN pip install --no-cache-dir --default-timeout=1000 --retries 10 --user -r requirements.txt
 
 # Final runtime image
 FROM python:3.11-slim

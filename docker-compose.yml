@@ -1,10 +1,9 @@
-version: '3.8'
-
 services:
   ai-backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    image: ai-workload-backend:latest
     container_name: ai-workload-backend
     ports:
       - "8000:8000"
@@ -23,7 +22,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - ./kubernetes/monitoring/prometheus/prometheus-configmap.yaml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus-compose.yml:/etc/prometheus/prometheus.yml:ro
     depends_on:
       - ai-backend
 
@@ -45,6 +44,7 @@ services:
     working_dir: /app
     volumes:
       - ./frontend:/app
+      - /app/node_modules
     ports:
       - "5173:5173"
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
