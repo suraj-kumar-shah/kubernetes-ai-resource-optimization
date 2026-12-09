@@ -37,7 +37,21 @@ app.add_middleware(
 )
 
 # Mount experiment graphs if directory exists
-_experiments_base = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../experiments"))
+def get_experiments_dir() -> str:
+    """Resolves experiment directory across local development, Docker, and Kubernetes environments."""
+    candidates = [
+        os.environ.get("EXPERIMENTS_DIR"),
+        os.path.abspath(os.path.join(os.path.dirname(__file__), "../experiments")),
+        os.path.abspath(os.path.join(os.path.dirname(__file__), "../../experiments")),
+        "/experiments",
+        "/app/experiments"
+    ]
+    for c in candidates:
+        if c and os.path.exists(c):
+            return c
+    return os.path.abspath(os.path.join(os.path.dirname(__file__), "../../experiments"))
+
+_experiments_base = get_experiments_dir()
 _graphs_dir = os.path.join(_experiments_base, "graphs")
 if os.path.exists(_graphs_dir):
     app.mount("/experiments/graphs", StaticFiles(directory=_graphs_dir), name="graphs")
@@ -81,11 +95,8 @@ class BenchmarkRequest(BaseModel):
 
 
 def get_pod_identifier() -> str:
-    """Returns a sanitized, cluster-standard pod identifier to prevent leaking local workstation names."""
-    raw = os.environ.get("POD_NAME") or os.environ.get("HOSTNAME") or socket.gethostname()
-    if any(k in raw.lower() for k in ["suraj", "macbook", ".local", "darwin"]):
-        return "k8s-ai-inference-worker-01"
-    return raw
+    """Returns the real Kubernetes pod name, container hostname, or host identifier."""
+    return os.environ.get("POD_NAME") or os.environ.get("HOSTNAME") or socket.gethostname()
 
 
 @app.on_event("startup")
@@ -238,7 +249,7 @@ async def get_experiments_data():
     Returns actual processed experiment results if any have been run.
     If no experiments have been executed, explicitly indicates 'Experimental data not available.'
     """
-    base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../experiments"))
+    base_dir = get_experiments_dir()
     processed_dir = os.path.join(base_dir, "processed")
     graphs_dir = os.path.join(base_dir, "graphs")
     

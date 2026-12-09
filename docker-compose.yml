@@ -10,6 +10,9 @@ services:
     environment:
       - ENVIRONMENT=docker-compose
       - DEFAULT_COMPLEXITY_FACTOR=1
+    volumes:
+      - ./backend/app:/app/app
+      - ./experiments:/experiments:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
       interval: 10s

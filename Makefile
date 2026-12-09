@@ -31,6 +31,7 @@ analyze:
 	./scripts/collect-results.sh
 
 run-backend:
+	@docker stop ai-workload-backend 2>/dev/null || true
 	cd backend && ./venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
 run-frontend:

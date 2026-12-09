@@ -21,8 +21,9 @@ ENV PATH=/root/.local/bin:$PATH
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 
-# Copy application source
+# Copy application source & research experiment datasets
 COPY app/ /app/app/
+COPY experiments/ /app/experiments/
 
 # Pre-train/warmup model artifact during build to ensure instant pod startup
 RUN python -c "from app.model import model_instance; print('Build validation:', model_instance.classes)"

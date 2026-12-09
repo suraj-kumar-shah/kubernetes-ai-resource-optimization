@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "FastAPI AI Workload Service for Kubernetes Resource Optimization & HPA Research",
   "scripts": {
-    "dev": "bash -c 'if [ -f ./venv/bin/uvicorn ]; then ./venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload; else python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload; fi'",
-    "start": "bash -c 'if [ -f ./venv/bin/uvicorn ]; then ./venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000; else python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000; fi'"
+    "dev": "bash -c 'PORT=${PORT:-8000}; if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then echo \"Port $PORT is occupied. Trying to stop Docker container on $PORT...\"; docker compose down 2>/dev/null || true; docker stop ai-workload-backend 2>/dev/null || true; sleep 1; fi; if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then echo \"Port $PORT is still occupied by another process. Falling back to port 8001...\"; PORT=8001; fi; echo \"Starting AI Workload Backend on port $PORT...\"; if [ -f ./venv/bin/uvicorn ]; then ./venv/bin/uvicorn app.main:app --host 0.0.0.0 --port $PORT --reload; else python3 -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --reload; fi'",
+    "start": "bash -c 'PORT=${PORT:-8000}; if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then echo \"Port $PORT is occupied. Trying to stop Docker container on $PORT...\"; docker compose down 2>/dev/null || true; docker stop ai-workload-backend 2>/dev/null || true; sleep 1; fi; if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then echo \"Port $PORT is still occupied by another process. Falling back to port 8001...\"; PORT=8001; fi; echo \"Starting AI Workload Backend on port $PORT...\"; if [ -f ./venv/bin/uvicorn ]; then ./venv/bin/uvicorn app.main:app --host 0.0.0.0 --port $PORT; else python3 -m uvicorn app.main:app --host 0.0.0.0 --port $PORT; fi'",
+    "stop-docker": "docker stop ai-workload-backend 2>/dev/null || true; docker compose down 2>/dev/null || true"
   },
   "keywords": ["kubernetes", "ai-workload", "fastapi", "hpa", "benchmark"],
   "author": "Cloud Systems & AI Research Group",

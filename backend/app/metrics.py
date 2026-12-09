@@ -53,16 +53,15 @@ PROCESS_THREADS_COUNT = Gauge(
     "Number of active threads spawned by the AI process"
 )
 
-_process = psutil.Process(os.getpid())
-
 
 def update_system_metrics():
     """Updates psutil process metrics before metrics scraping."""
     try:
-        mem_info = _process.memory_info()
+        proc = psutil.Process()
+        mem_info = proc.memory_info()
         PROCESS_MEMORY_RSS_BYTES.set(mem_info.rss)
-        PROCESS_CPU_UTILIZATION_PERCENT.set(_process.cpu_percent(interval=None))
-        PROCESS_THREADS_COUNT.set(_process.num_threads())
+        PROCESS_CPU_UTILIZATION_PERCENT.set(proc.cpu_percent(interval=None))
+        PROCESS_THREADS_COUNT.set(proc.num_threads())
     except Exception:
         pass
 
